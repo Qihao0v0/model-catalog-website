@@ -1,3 +1,20 @@
 {
-  "tools": []
+  "tools": [
+    {
+      "id": "amgine",
+      "title": "Amgine",
+      "path": "tools/amgine/",
+      "entry": "index.html",
+      "assets": [
+        "style.css",
+        "src/main.js",
+        "src/presets.js",
+        "src/render.js",
+        "src/math/bigram.js",
+        "src/math/model.js",
+        "src/math/perm.js",
+        "src/math/sinkhorn.js"
+      ]
+    }
+  ]
 }

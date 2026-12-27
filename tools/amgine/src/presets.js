@@ -1,0 +1,98 @@
+export const ROTOR_PRESETS = Object.freeze({
+  I: Object.freeze({ wiring: 'EKMFLGDQVZNTOWYHXUSPAIBRCJ', notch: Object.freeze([16]) }),
+  II: Object.freeze({ wiring: 'AJDKSIRUXBLHWTMCQGZNPYFVOE', notch: Object.freeze([4]) }),
+  III: Object.freeze({ wiring: 'BDFHJLCPRTXVZNYEIWGAKMUSQO', notch: Object.freeze([21]) }),
+  IV: Object.freeze({ wiring: 'ESOVPZJAYQUIRHXLNFTGKDCMWB', notch: Object.freeze([9]) }),
+  V: Object.freeze({ wiring: 'VZBRGITYUPSDNHLXAWMJQOFECK', notch: Object.freeze([25]) }),
+  VI: Object.freeze({ wiring: 'JPGVOUMFYQBENHZRDKASXLICTW', notch: Object.freeze([25, 12]) }),
+  VII: Object.freeze({ wiring: 'NZJHGRCXMYSWBOUFAIVLPEKQDT', notch: Object.freeze([25, 12]) }),
+  VIII: Object.freeze({ wiring: 'FKQHTLXOCBJSPDZRAMEWNIUYGV', notch: Object.freeze([25, 12]) }),
+});
+
+export const PAIRING_PRESETS = Object.freeze({
+  'Ref-A': 'EJMZALYXVBWFCRQUONTSPIKHGD',
+  'Ref-B': 'YRUHQSLDPXNGOKMIEBFZCWVJAT',
+  'Ref-C': 'FVPJIAOYEDRZXWGCTKUQSBNMHL',
+});
+
+export const PRESETS = Object.freeze([
+  Object.freeze({
+    id: 'aligned-hello',
+    name: '等长对齐示例',
+    seed: 7,
+    input: 'HELLOWORLD',
+    target: '?ELLO?????',
+    lossMode: 'match',
+    matchMode: 'aligned',
+    offset: 0,
+    rotors: [
+      { position: 0, ring: 0, notch: [16], wiring: ROTOR_PRESETS.I.wiring },
+      { position: 4, ring: 0, notch: [4], wiring: ROTOR_PRESETS.II.wiring },
+      { position: 9, ring: 0, notch: [21], wiring: ROTOR_PRESETS.III.wiring },
+    ],
+    doubleStep: true,
+    tau: 1,
+    sinkhornSteps: 25,
+    learningRate: 0.02,
+    stepsPerFrame: 10,
+    lambdaDisc: 0,
+    lambdaTrace: 0.005,
+    traceTarget: 6,
+    minTau: 0.25,
+    bWiring: PAIRING_PRESETS['Ref-A'],
+  }),
+  Object.freeze({
+    id: 'fragment-offset',
+    name: '短片段偏移示例',
+    seed: 19,
+    input: 'THEQUICKBROWNFOX',
+    target: '??E??',
+    lossMode: 'match',
+    matchMode: 'fragment',
+    offset: 3,
+    rotors: [
+      { position: 2, ring: 0, notch: [12] },
+      { position: 11, ring: 3, notch: [5] },
+      { position: 7, ring: 2, notch: [18] },
+    ],
+    doubleStep: true,
+    tau: 1.4,
+    sinkhornSteps: 14,
+    learningRate: 0.014,
+    lambdaDisc: 0.015,
+    lambdaTrace: 0.025,
+    traceTarget: 6,
+    minTau: 0.25,
+    stepsPerFrame: 10,
+    bWiring: PAIRING_PRESETS['Ref-A'],
+  }),
+  Object.freeze({
+    id: 'bigram-english',
+    name: '英文二元统计示例',
+    seed: 31,
+    input: 'WEHAVESEENSTRANGELOOPINGS',
+    target: '',
+    lossMode: 'bigram',
+    matchMode: 'aligned',
+    offset: 0,
+    rotors: [
+      { position: 5, ring: 0, notch: [16] },
+      { position: 8, ring: 2, notch: [4] },
+      { position: 13, ring: 1, notch: [21] },
+    ],
+    doubleStep: true,
+    tau: 1.5,
+    sinkhornSteps: 12,
+    learningRate: 0.012,
+    lambdaDisc: 0.008,
+    lambdaTrace: 0.02,
+    traceTarget: 6,
+    minTau: 0.25,
+    stepsPerFrame: 10,
+    bWiring: PAIRING_PRESETS['Ref-A'],
+  }),
+]);
+
+export function getPreset(id) {
+  return PRESETS.find((preset) => preset.id === id) || PRESETS[0];
+}

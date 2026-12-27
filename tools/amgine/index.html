@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Amgine Qihao Research</title>
+    <link rel="icon" href="../../common/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../common/site.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body id="top">
+    <div id="content-amgine">
+      <header>
+        <div class="masthead">
+          <a class="brand" href="../../"><img src="../../common/mark.svg" alt="">Qihao Research</a>
+          <span class="scale" aria-hidden="true"><i style="background:#ee3826"></i><i style="background:#ffb711"></i><i style="background:#f8e835"></i><i style="background:#00a96b"></i><i style="background:#02a4ca"></i><i style="background:#2547aa"></i><i style="background:#982c8e"></i><i style="background:#141414"></i><i style="background:#ffffff"></i><i style="background:#e3e5e6"></i><i style="background:#cdd0d2"></i><i style="background:#b9bbbd"></i><i style="background:#a5a7a9"></i><i style="background:#929497"></i><i style="background:#7e8082"></i><i style="background:#696b6e"></i><i style="background:#545558"></i><i style="background:#404143"></i><i style="background:#2a2a2b"></i><i style="background:#171717"></i><i style="background:#237a56"></i><i style="background:#2d8494"></i><i style="background:#284e92"></i><i style="background:#633a97"></i><i style="background:#9a2e70"></i><i style="background:#c22c3f"></i><i style="background:#dd5e22"></i><i style="background:#efa619"></i></span>
+        </div>
+        <nav aria-label="主导航">
+          <a class="key" href="../../">模型目录</a>
+          <a class="key" href="#controls-title">参数与数据</a>
+          <a class="key" href="#metrics-title">实时指标</a>
+          <a class="key" href="#config-title">配置 JSON</a>
+        </nav>
+      </header>
+
+      <main>
+        <h2 class="category-line"><a href="../../">Model Catalog</a><span>独立内容</span></h2>
+        <section class="record">
+          <div class="identity"><h1>Amgine</h1></div>
+          <div id="demo">
+      <div class="app-grid">
+      <section class="panel controls-panel" aria-labelledby="controls-title">
+        <div class="panel-heading">
+          <h2 id="controls-title">参数与数据</h2>
+          <span id="runState" class="state-pill">已暂停</span>
+        </div>
+
+        <form id="controlsForm">
+          <fieldset>
+            <legend>快速体验</legend>
+            <label>确定性预设
+              <select id="presetSelect">
+                <option value="aligned-hello">等长对齐示例</option>
+                <option value="fragment-offset">短片段偏移示例</option>
+                <option value="bigram-english">英文二元统计示例</option>
+              </select>
+            </label>
+            <div class="button-row">
+              <button id="loadPresetButton" class="key" type="button">载入预设</button>
+              <button id="resetButton" class="key" type="button">重置参数</button>
+              <button id="randomizeButton" class="key" type="button">随机化 A</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>序列与目标</legend>
+            <label for="inputSequence">输入序列（可直接粘贴，非 A-Z 字符会被忽略）</label>
+            <textarea id="inputSequence" rows="2" spellcheck="false">HELLOWORLD</textarea>
+            <div class="normalization-preview" aria-live="polite">
+              <div class="preview-line"><span class="preview-label">X_norm</span><code id="xNormPreview">—</code><span id="xNormMeta"></span></div>
+            </div>
+            <label for="targetPattern">目标或对齐掩码（A-Z 为目标，_ / ? / * 为未知）</label>
+            <textarea id="targetPattern" rows="2" spellcheck="false">??????????</textarea>
+            <div class="normalization-preview" aria-live="polite">
+              <div class="preview-line"><span class="preview-label">Y_norm</span><code id="yNormPreview">—</code><span id="yNormMeta"></span></div>
+              <div class="alignment-preview">
+                <span class="preview-label">逐字对齐</span>
+                <code id="alignmentPreview" class="alignment-code">—</code>
+              </div>
+              <p id="alignmentStatus" class="alignment-status"></p>
+            </div>
+            <div class="form-grid two-columns">
+              <label>损失模式
+                <select id="lossMode">
+                  <option value="match">模式 A · 对齐序列匹配</option>
+                  <option value="bigram">模式 B · Bigram Expected Log-Prob</option>
+                </select>
+              </label>
+              <label>匹配输入法
+                <select id="matchMode">
+                  <option value="aligned">等长通配符对齐</option>
+                  <option value="fragment">短片段 + 起始偏移</option>
+                </select>
+              </label>
+            </div>
+            <label for="offsetRange">片段起始偏移 <output id="offsetValue">0</output></label>
+            <input id="offsetRange" type="range" min="0" max="25" step="1" value="0">
+          </fieldset>
+
+          <fieldset>
+            <legend>可学习层与优化器</legend>
+            <div class="form-grid two-columns">
+              <label>温度 τ（初始 / 手动）
+                <input id="tauInput" type="number" min="0.05" max="10" step="0.05" value="1.0">
+              </label>
+              <label>Sinkhorn 步数 L
+                <input id="sinkhornStepsInput" type="number" min="1" max="80" step="1" value="25">
+              </label>
+              <label>Adam 学习率
+                <input id="learningRateInput" type="number" min="0.00001" max="1" step="0.001" value="0.02">
+              </label>
+              <label>每帧更新次数
+                <input id="stepsPerFrameInput" type="number" min="1" max="100" step="1" value="10">
+              </label>
+              <label>离散化 λ<sub>disc</sub>
+                <input id="lambdaDiscInput" type="number" min="0" max="10" step="0.001" value="0.0">
+              </label>
+              <label>迹目标 λ<sub>tr</sub>
+                <input id="lambdaTraceInput" type="number" min="0" max="10" step="0.001" value="0.005">
+              </label>
+              <label>目标迹 d<sub>target</sub>
+                <input id="traceTargetInput" type="number" min="0" max="26" step="0.5" value="6">
+              </label>
+              <label class="checkbox-label"><input id="annealInput" type="checkbox"> 温度退火</label>
+              <label>退火下限
+                <input id="minTauInput" type="number" min="0.05" max="10" step="0.05" value="0.25">
+              </label>
+              <label class="checkbox-label"><input id="doubleStepInput" type="checkbox" checked> 中间层双重步进规则</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>固定循环移位置换链</legend>
+            <p class="hint">wiring 必须是 26 个不重复的 A-Z 字母。position、ring、notch 都是 0 到 25 的整数，notch 也可写成多个触发点，例如 [12, 25]。</p>
+            <div class="rotor-list">
+              <div class="rotor-row" data-rotor-row="0">
+                <div class="rotor-main-row"><strong>R₁</strong><select data-rotor-preset="0" aria-label="R1 预设"><option value="custom">自定义</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option><option value="V">V</option><option value="VI">VI</option><option value="VII">VII</option><option value="VIII">VIII</option></select><input data-rotor="0" data-field="wiring" type="text" spellcheck="false" value="EKMFLGDQVZNTOWYHXUSPAIBRCJ" aria-label="R1 wiring"></div>
+                <div class="rotor-number-row"><label>position <input data-rotor="0" data-field="position" type="number" min="0" max="25" value="0"><span data-letter-for="0-position">A</span></label><label>ring <input data-rotor="0" data-field="ring" type="number" min="0" max="25" value="0"><span data-letter-for="0-ring">A</span></label><label>notch <input data-rotor="0" data-field="notch" type="text" inputmode="numeric" spellcheck="false" value="[16]" aria-label="R1 notch"><span data-letter-for="0-notch">Q</span></label></div>
+              </div>
+              <div class="rotor-row" data-rotor-row="1">
+                <div class="rotor-main-row"><strong>R₂</strong><select data-rotor-preset="1" aria-label="R2 预设"><option value="custom">自定义</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option><option value="V">V</option><option value="VI">VI</option><option value="VII">VII</option><option value="VIII">VIII</option></select><input data-rotor="1" data-field="wiring" type="text" spellcheck="false" value="AJDKSIRUXBLHWTMCQGZNPYFVOE" aria-label="R2 wiring"></div>
+                <div class="rotor-number-row"><label>position <input data-rotor="1" data-field="position" type="number" min="0" max="25" value="4"><span data-letter-for="1-position">E</span></label><label>ring <input data-rotor="1" data-field="ring" type="number" min="0" max="25" value="0"><span data-letter-for="1-ring">A</span></label><label>notch <input data-rotor="1" data-field="notch" type="text" inputmode="numeric" spellcheck="false" value="[4]" aria-label="R2 notch"><span data-letter-for="1-notch">E</span></label></div>
+              </div>
+              <div class="rotor-row" data-rotor-row="2">
+                <div class="rotor-main-row"><strong>R₃</strong><select data-rotor-preset="2" aria-label="R3 预设"><option value="custom">自定义</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option><option value="V">V</option><option value="VI">VI</option><option value="VII">VII</option><option value="VIII">VIII</option></select><input data-rotor="2" data-field="wiring" type="text" spellcheck="false" value="BDFHJLCPRTXVZNYEIWGAKMUSQO" aria-label="R3 wiring"></div>
+                <div class="rotor-number-row"><label>position <input data-rotor="2" data-field="position" type="number" min="0" max="25" value="9"><span data-letter-for="2-position">J</span></label><label>ring <input data-rotor="2" data-field="ring" type="number" min="0" max="25" value="0"><span data-letter-for="2-ring">A</span></label><label>notch <input data-rotor="2" data-field="notch" type="text" inputmode="numeric" spellcheck="false" value="[21]" aria-label="R3 notch"><span data-letter-for="2-notch">V</span></label></div>
+              </div>
+            </div>
+            <label for="bWiringInput">中央 B 置换（13 对互不相交的 2-轮换）</label>
+            <input id="bWiringInput" type="text" spellcheck="false" value="EJMZALYXVBWFCRQUONTSPIKHGD">
+            <label for="bPresetSelect">B 内置预设
+              <select id="bPresetSelect"><option value="custom">自定义</option><option value="Ref-A">Ref-A</option><option value="Ref-B">Ref-B</option><option value="Ref-C">Ref-C</option></select>
+            </label>
+            <div class="button-row main-actions">
+              <button id="runButton" class="action" type="button">开始优化</button>
+              <button id="singleStepButton" class="key" type="button">单步</button>
+              <button id="clearHistoryButton" class="key" type="button">清除曲线</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend id="config-title">循环移位配置 JSON</legend>
+            <textarea id="configText" rows="7" spellcheck="false"></textarea>
+            <div class="button-row">
+              <button id="exportConfigButton" class="key" type="button">导出当前配置</button>
+              <button id="downloadConfigButton" class="key" type="button">下载配置 JSON</button>
+              <button id="importConfigButton" class="key" type="button">导入配置</button>
+              <label class="key file-button">读取配置文件<input id="configFileInput" type="file" accept=".json,application/json"></label>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="visual-column" aria-label="实时结果">
+        <section class="panel status-panel">
+        <div class="panel-heading"><h2 id="metrics-title">实时指标</h2><span id="frameRate">— FPS</span></div>
+          <div class="metric-grid">
+            <div><span>Loss</span><strong id="lossValue">—</strong></div>
+            <div><span>匹配项</span><strong id="matchCount">—</strong></div>
+            <div><span>当前实际 τ</span><strong id="temperatureValue">—</strong></div>
+            <div><span>tr(S)</span><strong id="traceValue">—</strong></div>
+            <div><span>梯度范数</span><strong id="gradientValue">—</strong></div>
+            <div><span>行列残差</span><strong id="residualValue">—</strong></div>
+          </div>
+          <p id="invariantText" class="invariant-text">等待第一次前向计算</p>
+          <div class="output-block">
+            <div class="output-heading"><span>实时输出文本</span><button id="copyOutputButton" class="key" type="button">复制</button></div>
+            <textarea id="outputText" rows="2" readonly spellcheck="false" aria-label="实时输出文本">—</textarea>
+            <p id="outputConfidence" class="hint">等待第一次前向计算</p>
+            <div class="pairing-output"><span>高置信度对称互换对（&gt; 0.85）</span><code id="pairingList">—</code></div>
+          </div>
+        </section>
+
+        <section class="canvas-grid">
+          <div class="panel canvas-panel"><canvas id="matrixCanvas" aria-label="S 矩阵热力图"></canvas></div>
+          <div class="panel canvas-panel"><canvas id="ringCanvas" aria-label="映射连线环图"></canvas></div>
+          <div class="panel canvas-panel loss-panel"><canvas id="lossCanvas" aria-label="Loss 曲线"></canvas></div>
+        </section>
+        </section>
+      </div>
+          </div>
+        </section>
+        <p id="message" class="status" role="status"></p>
+        <div class="return"><a class="key" href="../../">← 返回模型目录</a></div>
+      </main>
+      <footer>
+        <div class="foot-links"><a href="../../">Qihao Research</a></div>
+        <div class="foot-actions"><a class="tag top-link" href="#top">返回顶部 ↑</a></div>
+      </footer>
+      <script type="module" src="src/main.js"></script>
+    </div>
+  </body>
+</html>
