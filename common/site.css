@@ -1,0 +1,352 @@
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url("fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("fonts/roboto-condensed-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("fonts/roboto-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --sans: Inter, Arial, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --narrow: "Roboto Condensed", "Arial Narrow", var(--sans);
+  --mono: "Plex Mono", Consolas, Menlo, "Liberation Mono", var(--sans);
+  --green: #00794c;
+  --blue: #002dce;
+  --line: #bfbfbf;
+  --gap: .8rem;
+  --control-shadow: 2px 2px #bbb;
+  --focus: 0 0 0 .1rem rgb(0 0 0 / 20%);
+  background: #eee;
+  font: 14px/1.5 var(--sans);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: border-box }
+body {
+  width: 100%;
+  max-width: 60rem;
+  margin: 2rem auto;
+  padding: 1rem 1.4rem .25rem;
+  color: #000;
+  background: white;
+  border: 1px solid #888;
+  box-shadow: 2px 2px #ccc;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, p, figure { margin: 0 }
+h1, h2, h3 { font-size: 1rem; line-height: 1.2; font-weight: 700 }
+h2 { margin-bottom: .5rem }
+a { color: var(--blue); text-decoration: underline }
+a:is(:hover, :active, :focus-visible) { text-decoration: none }
+:focus-visible { outline: 1px solid currentColor; outline-offset: 1px; box-shadow: var(--focus) }
+a, button, select { cursor: pointer }
+button, input, select, textarea { font: inherit; border-radius: 0; color: inherit }
+button:disabled, input:disabled, select:disabled { cursor: default; opacity: .55 }
+img, video, audio, canvas, svg { max-width: 100% }
+[hidden] { display: none !important }
+:target { scroll-margin-top: 1rem }
+.number, .num { font-variant-numeric: tabular-nums; white-space: nowrap }
+.num { text-align: right }
+
+/* Masthead and navigation */
+header { margin-bottom: 2rem }
+.masthead { display: flex; align-items: center; gap: 1rem; margin-bottom: .5rem }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: #000;
+  font: 700 16px/1.2 var(--narrow);
+  text-decoration: none;
+  margin-bottom: .25rem;
+}
+.brand img { width: 15px; height: 15px; flex: none }
+.scale { flex: 1; display: flex; height: 9px; margin-bottom: 2px; gap: 1px }
+.scale i { flex: 1 }
+nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--gap);
+  padding-bottom: calc(.25rem + 1px);
+}
+.key, .action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  min-height: 1.75rem;
+  padding: 0 .5rem;
+  border: 1px solid #000;
+  box-shadow: var(--control-shadow);
+  line-height: 1.2rem;
+  color: #000;
+  background: #fff;
+  text-align: center;
+  text-decoration: none;
+}
+nav .key {
+  min-height: 1.5rem;
+  padding: 0 .15rem;
+  line-height: 1rem;
+  position: relative;
+  top: -.125rem;
+}
+nav [aria-current]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex: none;
+  margin-right: .4rem;
+  background: #ff4136;
+  border: 1px solid #000;
+  border-radius: 50%;
+}
+.action {
+  background: var(--green);
+  color: #fff;
+  min-height: 1.85rem;
+  font-family: var(--mono);
+  letter-spacing: .1rem;
+  white-space: nowrap;
+}
+:is(.key, .action, .top-link):is(:hover, :focus-visible):not(:disabled) {
+  color: white;
+  background: #000;
+}
+:is(.key, .action, .top-link):focus-visible { box-shadow: var(--focus); outline: none }
+:is(.action, nav .key):active:not(:disabled) { color: #000; background: white }
+.tag {
+  display: inline-block;
+  color: #000;
+  font: 400 1rem/1.15rem var(--mono);
+  letter-spacing: .1rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  padding: 0 .2rem 0 .3rem;
+  border: 1px dotted #000;
+  white-space: nowrap;
+}
+.model-tag { background: #fff5b1 }
+.weight-tag { background: #fcd4f2 }
+.file-tag { background: #c9e5ff }
+
+/* The same grid, left rule and type scale are used on both pages. */
+.ledger {
+  border-collapse: collapse;
+  width: 100%;
+  border-top: 2px dotted #ddd;
+  border-left: 4px solid #aaa;
+  box-shadow: 2px 2px #ddd;
+  text-align: left;
+}
+.ledger :is(td, th) {
+  padding: .1rem .4rem;
+  height: 1.85rem;
+  line-height: 1.4rem;
+  border: 1px solid var(--line);
+  vertical-align: middle;
+}
+.ledger :is(thead, .subhead) th {
+  border-top: none;
+  border-bottom: 1px solid #000;
+  line-height: 1.2rem;
+  font-weight: 700;
+}
+.ledger .action {
+  min-height: 1.4rem;
+  height: 1.4rem;
+  padding: 0 .25rem;
+  vertical-align: top;
+}
+
+/* Catalog */
+.summary, .category h2, .empty { text-align: center }
+.summary { margin-bottom: .5rem }
+.stamp {
+  font: 400 1rem/1.5rem var(--mono);
+  text-align: center;
+  text-transform: uppercase;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 1.5rem;
+  padding: .5rem;
+  border: 1px solid #000;
+}
+.stamp > span { min-width: min(14.75rem, 70vw); padding: .5rem 1rem; border: 1px dotted #000 }
+.stamp strong, .stamp span { display: block }
+#categories { text-align: center; margin-bottom: 1.5rem }
+#categories a { display: inline-block; margin: .25rem .5rem }
+.category { margin-bottom: 3rem }
+.category h2 { border-bottom: 1px solid #000; padding-bottom: calc(.5rem + 1px); margin-bottom: 1rem }
+.catalog-table :is(td, th):first-child, .catalog-table :is(td, th):last-child { width: 1%; white-space: nowrap }
+.catalog-table :is(td, th):nth-child(2) { width: 24rem }
+.catalog-table :is(td, th):nth-child(3) { width: 12rem }
+.catalog-table :is(td, th):nth-child(4) { text-align: right; white-space: nowrap }
+.catalog-table thead th:nth-child(3) { text-align: right }
+.catalog-table .action { width: 6rem }
+.model-name, .owner { color: #000; text-decoration: none }
+.model-name:is(:hover, :focus-visible) { color: var(--blue); text-decoration: underline }
+.owner:is(:focus-visible, :hover) .tag { background: #000; color: #fff }
+.open { text-align: center }
+.size-link { text-underline-offset: 2px }
+
+/* Model record */
+.category-line { display: flex; flex-wrap: wrap; gap: 0 .8rem; margin: 0 }
+.category-line a { color: #00449e }
+.category-line a:hover { color: var(--blue) }
+.category-line::after {
+  content: "";
+  width: 100%;
+  height: 1rem;
+  margin: .5rem 0 2rem;
+  background: radial-gradient(#777 .5px, transparent 1px) 0 0 / 3px 3px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem var(--gap);
+  margin-bottom: 4rem;
+}
+.identity { display: flex; align-items: center; gap: .5rem; min-height: 1.34rem }
+.specs { table-layout: fixed }
+.specs col:first-child { width: 9rem }
+.specs tbody th { font-weight: 400 }
+.specs td { white-space: pre-wrap }
+.record { margin-bottom: 2rem }
+.record .identity { margin-bottom: .5rem; flex-wrap: wrap }
+.record #demo { border: 1px solid var(--line); border-top: 2px dotted #ddd; border-left: 4px solid #aaa; box-shadow: 2px 2px #ddd; padding: .65rem }
+#demo { min-height: 6rem }
+.resources section + section { margin-top: 2rem }
+.downloads { border-left-color: #999 }
+.downloads :is(th, td):not(:first-child) { width: 1% }
+.downloads :is(th, td):nth-child(2) { width: 16% }
+.downloads .tag {
+  font-size: .9rem;
+  letter-spacing: .03rem;
+  padding-inline: .2rem;
+  text-transform: none;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.1rem;
+}
+#weights .downloads :is(th, td):nth-child(3) { width: 14% }
+.downloads :is(th, td):nth-last-child(-n + 2) { white-space: nowrap }
+.downloads :is(th, td):nth-last-child(2) { text-align: right }
+.downloads th { word-break: keep-all }
+.downloads :is(th, td):last-child { text-align: center }
+.downloads .action { min-width: 4.8rem }
+.license { display: block; font-size: .9rem }
+.return { border-top: 1px dashed; padding-top: 1rem }
+
+/* Native demo primitives */
+.controls { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap }
+.control, #demo :is(input:not([type]), input:is([type=text], [type=number], [type=search]), select, textarea) {
+  display: block;
+  background: white;
+  border: 1px solid #000;
+  height: 1.75rem;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 .4rem;
+  box-shadow: inset 2px 2px #ddd;
+}
+#demo textarea { min-height: 5rem; resize: vertical }
+#demo input[type=file] { width: 100%; min-width: 0 }
+#demo input[type=range] { min-width: 0; accent-color: var(--green); margin: 0 }
+#demo :is(input, select, textarea):focus { box-shadow: var(--focus) }
+#demo .key, #demo .action { min-height: 1.8rem; height: auto; vertical-align: middle }
+#demo .demo-body[aria-busy=true] { pointer-events: none }
+.status:not(:empty) { margin-top: .5rem }
+.status .key { margin-left: .5rem }
+
+/* Footer */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem;
+  margin-top: 2.5rem;
+  padding-top: .5rem;
+  border-top: 1px solid #ccc;
+}
+.foot-links, .foot-actions { display: flex; gap: .5rem; align-items: center }
+.foot-links a { font: .8rem/1.5rem var(--narrow); text-transform: uppercase; color: #707070 }
+.foot-actions { margin-left: auto }
+.metadata { text-transform: none; letter-spacing: 0 }
+.metadata:is(:hover, :focus-visible) { background: #000; color: white }
+.top-link { background: var(--green); color: white; letter-spacing: normal }
+
+@media (max-width: 720px) {
+  .masthead { align-items: stretch; flex-direction: column; gap: 0 }
+  .brand { margin-bottom: .5rem; align-self: flex-start }
+  .scale { flex: none }
+  nav {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: .25rem;
+    padding-bottom: .25rem;
+  }
+  nav:has(:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  nav:has(:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+  nav:has(:nth-child(5):last-child) a { grid-column: span 2 }
+  nav:has(:nth-child(5):last-child) a:nth-child(n + 4) { grid-column: span 3 }
+  .detail-grid { grid-template-columns: minmax(0, 1fr); margin-bottom: 2rem }
+  .catalog-table :is(td, th):nth-child(3) { display: none }
+  .catalog-table :is(td, th):nth-child(2) { width: auto }
+  .catalog-table :is(td, th):nth-child(4) { width: 1% }
+  .model-name { color: var(--blue); text-decoration: underline }
+  .catalog-table .tag { background: #fff }
+  .catalog-table .action { width: 5rem }
+  .category { margin-bottom: 2.5rem }
+  footer { align-items: flex-start; flex-direction: column }
+}
+@media (max-width: 436px) {
+  :root { font-size: 12px }
+  .brand { font-size: 15px }
+  h2 { font-size: 14px }
+  .identity .tag { font-size: 14px; line-height: 16px }
+  .catalog-table .action { width: 4.5rem }
+  .downloads :is(td, th) { padding-inline: .3rem }
+  .downloads .tag { letter-spacing: 0 }
+}
+@media (max-width: 359px) {
+  .catalog-table :is(td, th) { padding-inline: .2rem }
+  .catalog-table .action { width: auto }
+  .specs col:first-child { width: 7rem }
+  .downloads .action { min-width: 0; letter-spacing: normal }
+}
+@media print {
+  :root, body { background: white; box-shadow: none; border: 0 }
+  body { margin: 0 auto }
+  nav, .return, .foot-actions { display: none }
+  tr, .resources section { break-inside: avoid }
+}

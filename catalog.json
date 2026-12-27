@@ -1,0 +1,9 @@
+{
+  "siteName": "Qihao Research",
+  "catalogName": "Model Catalog",
+  "nextNumber": 2,
+  "models": [
+    "transformer6502"
+  ],
+  "preview": false
+}

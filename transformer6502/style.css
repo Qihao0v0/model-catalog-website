@@ -1,0 +1,26 @@
+#demo form, #demo fieldset, #demo [data-local] {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+#demo label { display: grid; min-width: 0; gap: .2rem }
+#demo .addresses { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem }
+#demo .rx { display: grid; grid-template-columns: 1fr auto; gap: .6rem; align-items: end }
+#demo .check { display: flex; align-items: center; gap: .3rem; min-height: 1.75rem }
+#demo input[type=checkbox] { margin: 0; accent-color: var(--green) }
+#demo input:not([type=file]) { font-family: var(--mono) }
+#demo .counts { font-family: var(--mono); margin-left: auto; font-variant-numeric: tabular-nums }
+#demo output:not(:empty) { display: block; margin-top: .45rem }
+#demo canvas { display: block; margin: .55rem auto 0; background: #000; width: min(100%, 640px); height: auto; image-rendering: pixelated }
+#demo pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 9rem;
+  overflow: auto;
+  font: 1rem/1.35 var(--mono);
+  margin: .5rem 0 0;
+}
+#demo [hidden] { display: none }

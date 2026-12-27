@@ -1,0 +1,123 @@
+{
+  "id": "ML-001",
+  "name": "transformer6502",
+  "category": "处理器模拟",
+  "architecture": "因果自注意力、3 层残差 FFN、字形嵌入、Beam GRU",
+  "parameters": 1714856,
+  "input": "6502 BIN（1 至 65,536 字节），可选 ASCII 串口输入",
+  "output": "40 × 25 字节字符网格、320 × 200 RGB、串口 TX",
+  "trainingFramework": "PyTorch",
+  "inferenceFramework": "JavaScript、WebAssembly SIMD（可选）、Python 标准库、PyTorch（可选）",
+  "precision": "FP32，注意力系数 FP64",
+  "dataset": null,
+  "version": null,
+  "releaseDate": null,
+  "license": null,
+  "description": null,
+  "notes": null,
+  "extra": [
+    {
+      "label": "微步输入",
+      "value": "92 位状态、8 位 DIN"
+    },
+    {
+      "label": "微步输出",
+      "value": "119 个 logits"
+    }
+  ],
+  "weights": [
+    {
+      "path": "weights/transformer6502_core.pt",
+      "format": "PT",
+      "precision": "FP32、FP64",
+      "bytes": 7150252,
+      "license": null
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "format": "MD",
+      "bytes": 5626,
+      "license": null
+    },
+    {
+      "path": "inference/run_beam.py",
+      "format": "PY",
+      "bytes": 40860,
+      "license": null
+    },
+    {
+      "path": "examples/screen.bin",
+      "format": "BIN",
+      "bytes": 20,
+      "license": null
+    },
+    {
+      "path": "examples/reference.json",
+      "format": "JSON",
+      "bytes": 4332,
+      "license": null
+    },
+    {
+      "path": "examples/card0.bin",
+      "format": "BIN",
+      "bytes": 278,
+      "license": "MIT"
+    },
+    {
+      "path": "neural6502-LICENSE.txt",
+      "format": "TXT",
+      "bytes": 1089,
+      "license": null
+    },
+    {
+      "path": "examples/collapseos.bin",
+      "format": "BIN",
+      "bytes": 5455,
+      "license": "GPLv3"
+    },
+    {
+      "path": "examples/collapseos-source.zip",
+      "format": "ZIP",
+      "bytes": 66381,
+      "license": "GPLv3"
+    },
+    {
+      "path": "examples/osi_monitor.bin",
+      "format": "BIN",
+      "bytes": 64,
+      "license": null
+    },
+    {
+      "path": "inference/network.mjs",
+      "format": "JS",
+      "bytes": 6862,
+      "license": null
+    },
+    {
+      "path": "inference/machine.mjs",
+      "format": "JS",
+      "bytes": 9570,
+      "license": null
+    },
+    {
+      "path": "inference/worker.mjs",
+      "format": "JS",
+      "bytes": 2307,
+      "license": null
+    },
+    {
+      "path": "inference/linear.wasm",
+      "format": "WASM",
+      "bytes": 562,
+      "license": null
+    },
+    {
+      "path": "inference/linear.rs",
+      "format": "Rust",
+      "bytes": 1697,
+      "license": null
+    }
+  ]
+}
